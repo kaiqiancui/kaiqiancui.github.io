@@ -1,0 +1,467 @@
+:root {
+  --bg: #ffffff;
+  --bg-elevated: #fafafa;
+  --bg-subtle: #f5f5f5;
+  --bg-nav: rgba(255, 255, 255, 0.86);
+
+  --ink: #111111;
+  --ink-body: #353535;
+  --muted: #6e6e6e;
+  --faint: #989898;
+
+  --border: #eaeaea;
+  --border-strong: #d0d0d0;
+
+  --font-serif: "EB Garamond", "ET Book", "Noto Serif SC", Palatino, Georgia, serif;
+  --font-sans: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  --max-width: 840px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+}
+
+[data-theme="dark"] {
+  --bg: #0e0e0e;
+  --bg-elevated: #141414;
+  --bg-subtle: #181818;
+  --bg-nav: rgba(14, 14, 14, 0.86);
+
+  --ink: #f2f2f2;
+  --ink-body: #cfcfcf;
+  --muted: #8c8c8c;
+  --faint: #5e5e5e;
+
+  --border: #232323;
+  --border-strong: #3c3c3c;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  font-weight: 300;
+  line-height: 1.72;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+strong,
+b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+a:hover {
+  text-decoration-color: var(--ink);
+}
+
+/* ===========================
+   Main Layout Container
+   =========================== */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 4.5rem 1.75rem 5.5rem;
+}
+
+/* ===========================
+   Hero / About (Tufte Heading + Compact Monochrome Portrait)
+   =========================== */
+.hero {
+  margin-bottom: 4rem;
+}
+
+.hero-header {
+  display: grid;
+  grid-template-columns: 1fr 164px;
+  gap: 3rem;
+  align-items: center;
+}
+
+.site-name {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(2.25rem, 4.4vw, 2.95rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.9rem;
+}
+
+.name-cn {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 0.86em;
+  color: var(--ink);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.hero-bio {
+  margin-top: 1.2rem;
+  max-width: 62ch;
+}
+
+.hero-bio p + p {
+  margin-top: 0.85rem;
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.5rem;
+}
+
+/* Balanced editorial portrait aligned with hero block height */
+.portrait-frame {
+  width: 164px;
+  height: 190px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  flex-shrink: 0;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.portrait-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 48% 32%;
+  transition: transform 0.35s ease;
+}
+
+.portrait-frame:hover .portrait-img {
+  transform: scale(1.03);
+}
+
+/* ===========================
+   Monochrome UI Buttons & Pills
+   =========================== */
+.btn-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.42rem 0.72rem;
+  text-decoration: none;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-chip:hover {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.btn-chip--sm {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.32rem 0.58rem;
+  border-color: var(--border-strong);
+}
+
+.btn-chip--active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+/* ===========================
+   Section Architecture (Tufte Italic H2)
+   =========================== */
+.section {
+  margin-top: 3.75rem;
+  scroll-margin-top: 4.5rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.72rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.section-note {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--faint);
+  letter-spacing: 0.02em;
+}
+
+/* ===========================
+   Publications (Pure Typography)
+   =========================== */
+.pub-list {
+  border-bottom: 1px solid var(--border);
+}
+
+.pub-item {
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.pub-title {
+  font-family: var(--font-sans);
+  font-size: 0.99rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+}
+
+.pub-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pub-title a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--ink);
+  text-underline-offset: 3px;
+}
+
+.pub-authors {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--muted);
+  margin-top: 0.32rem;
+}
+
+.pub-authors .me {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+
+.pub-authors a,
+.entry-org a,
+.entry-sub a {
+  color: inherit;
+  text-decoration-color: var(--border-strong);
+}
+
+.pub-authors a:hover,
+.entry-org a:hover,
+.entry-sub a:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+.author-note {
+  color: var(--faint);
+  font-size: 0.82rem;
+  margin-left: 0.25rem;
+  white-space: nowrap;
+}
+
+.pub-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.48rem;
+}
+
+.venue-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.14rem 0.48rem;
+}
+
+.pub-link {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  text-decoration: none;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  padding: 0.14rem 0.52rem;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.pub-link:hover {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+/* ===========================
+   Swiss 2-Column Lists (Experience / Education / Awards)
+   =========================== */
+.entry-list {
+  border-bottom: 1px solid var(--border);
+}
+
+.entry-row {
+  display: grid;
+  grid-template-columns: 152px 1fr;
+  gap: 1.5rem;
+  align-items: baseline;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.entry-date {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.entry-body {
+  min-width: 0;
+}
+
+.entry-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.entry-org {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.entry-sub {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+  line-height: 1.55;
+}
+
+.entry-desc {
+  font-size: 0.87rem;
+  color: var(--ink-body);
+  margin-top: 0.42rem;
+  line-height: 1.65;
+}
+
+/* ===========================
+   Misc / Beyond Research
+   =========================== */
+.misc-box {
+  border-top: 1px solid var(--border);
+  padding-top: 1.25rem;
+  max-width: 66ch;
+}
+
+.misc-box p {
+  font-size: 0.92rem;
+  color: var(--ink-body);
+  line-height: 1.78;
+}
+
+.misc-box p + p {
+  margin-top: 0.85rem;
+}
+
+.track-time {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+/* ===========================
+   Responsive Breakpoints
+   =========================== */
+@media (max-width: 720px) {
+  .container {
+    padding: 2.75rem 1.25rem 4rem;
+  }
+
+  .hero-header {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+
+  .portrait-frame {
+    order: -1;
+    width: 124px;
+    height: 144px;
+  }
+
+  .entry-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}
