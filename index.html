@@ -81,6 +81,15 @@
           <div class="pub-meta">
             <span class="venue-tag">Preprint 2026</span>
             <a class="pub-link" href="https://robowild.xlang.ai/" target="_blank" rel="noopener">Project Page &nearr;</a>
+            <a
+              class="pub-link pub-link--gh"
+              href="https://github.com/xlang-ai/RoboWild"
+              target="_blank"
+              rel="noopener"
+              data-gh-repo="xlang-ai/RoboWild"
+            >
+              <span>GitHub</span><span class="gh-sep" aria-hidden="true">&middot;</span><span class="gh-stars" aria-label="GitHub stars">&#9733;&nbsp;111</span>
+            </a>
           </div>
         </article>
 
@@ -97,6 +106,15 @@
           <div class="pub-meta">
             <span class="venue-tag">Preprint 2026</span>
             <a class="pub-link" href="https://osworld-v2.xlang.ai/" target="_blank" rel="noopener">Project Page &nearr;</a>
+            <a
+              class="pub-link pub-link--gh"
+              href="https://github.com/xlang-ai/OSWorld-V2"
+              target="_blank"
+              rel="noopener"
+              data-gh-repo="xlang-ai/OSWorld-V2"
+            >
+              <span>GitHub</span><span class="gh-sep" aria-hidden="true">&middot;</span><span class="gh-stars" aria-label="GitHub stars">&#9733;&nbsp;440</span>
+            </a>
           </div>
         </article>
 
@@ -222,5 +240,50 @@
       </div>
     </section>
   </main>
+  <script>
+    (() => {
+      const TTL_MS = 60 * 60 * 1000;
+      const formatStars = (n) =>
+        n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k` : String(n);
+
+      const updateBadge = (el, count) => {
+        const target = el.querySelector(".gh-stars");
+        if (target && typeof count === "number" && Number.isFinite(count)) {
+          target.textContent = `\u2605\u00A0${formatStars(count)}`;
+        }
+      };
+
+      document.querySelectorAll("[data-gh-repo]").forEach(async (el) => {
+        const repo = el.dataset.ghRepo;
+        if (!repo) return;
+        const cacheKey = `gh_stars:${repo}`;
+
+        try {
+          const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+          if (cached && Date.now() - cached.ts < TTL_MS) {
+            updateBadge(el, cached.stars);
+            return;
+          }
+        } catch (_) {}
+
+        try {
+          const res = await fetch(`https://api.github.com/repos/${repo}`, {
+            headers: { Accept: "application/vnd.github+json" },
+          });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (typeof data.stargazers_count === "number") {
+            updateBadge(el, data.stargazers_count);
+            try {
+              localStorage.setItem(
+                cacheKey,
+                JSON.stringify({ stars: data.stargazers_count, ts: Date.now() })
+              );
+            } catch (_) {}
+          }
+        } catch (_) {}
+      });
+    })();
+  </script>
 </body>
 </html>

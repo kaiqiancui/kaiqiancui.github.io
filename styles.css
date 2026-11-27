@@ -360,6 +360,25 @@ a:hover {
   border-color: var(--ink);
 }
 
+.pub-link--gh {
+  gap: 0.32rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pub-link--gh .gh-sep {
+  color: var(--faint);
+}
+
+.pub-link--gh .gh-stars {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.pub-link--gh:hover .gh-sep,
+.pub-link--gh:hover .gh-stars {
+  color: inherit;
+}
+
 /* ===========================
    Swiss 2-Column Lists (Experience / Education / Awards)
    =========================== */
