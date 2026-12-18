@@ -404,6 +404,11 @@ a:hover {
   text-decoration-color: var(--ink);
 }
 
+.pub-note .note-sep {
+  color: var(--faint);
+  margin: 0 0.42rem;
+}
+
 /* ===========================
    Swiss 2-Column Lists (Experience / Education / Awards)
    =========================== */
