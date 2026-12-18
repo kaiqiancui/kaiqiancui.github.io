@@ -215,6 +215,14 @@ a:hover {
   border-color: var(--ink);
 }
 
+.btn-icon {
+  width: 1.12em;
+  height: 1.12em;
+  margin: -0.06em 0;
+  flex-shrink: 0;
+  display: block;
+}
+
 /* ===========================
    Section Architecture (Tufte Italic H2)
    =========================== */
@@ -431,6 +439,115 @@ a:hover {
   color: var(--ink-body);
   margin-top: 0.42rem;
   line-height: 1.65;
+}
+
+/* ===========================
+   WeChat QR Modal
+   =========================== */
+.qr-modal {
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  max-width: calc(100vw - 2rem);
+  overflow: visible;
+}
+
+.qr-modal::backdrop {
+  background: rgba(17, 17, 17, 0.42);
+  backdrop-filter: blur(2px);
+}
+
+.qr-modal-card {
+  width: min(296px, calc(100vw - 2rem));
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem 1.25rem;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.14);
+}
+
+.qr-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.qr-modal-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.qr-modal-icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  display: block;
+}
+
+.qr-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.qr-modal-close:hover {
+  color: var(--ink);
+  border-color: var(--border-strong);
+  background: var(--bg-subtle);
+}
+
+.qr-modal-close:focus {
+  outline: none;
+}
+
+.qr-modal-close:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.qr-frame {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem;
+}
+
+.qr-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.qr-caption {
+  margin-top: 0.8rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.02em;
 }
 
 /* ===========================
