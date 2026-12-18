@@ -387,6 +387,23 @@ a:hover {
   color: inherit;
 }
 
+.pub-note {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--muted);
+  margin-top: 0.52rem;
+}
+
+.pub-note a {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration-color: var(--border-strong);
+}
+
+.pub-note a:hover {
+  text-decoration-color: var(--ink);
+}
+
 /* ===========================
    Swiss 2-Column Lists (Experience / Education / Awards)
    =========================== */
