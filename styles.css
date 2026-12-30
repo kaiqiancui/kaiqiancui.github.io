@@ -141,6 +141,26 @@ a:hover {
   margin-top: 0.85rem;
 }
 
+.hero-focus-list {
+  list-style: none;
+  margin-top: 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.hero-focus-list li {
+  position: relative;
+  padding-left: 1.05rem;
+}
+
+.hero-focus-list li::before {
+  content: "\2013";
+  position: absolute;
+  left: 0;
+  color: var(--muted);
+}
+
 .hero-links {
   display: flex;
   flex-wrap: wrap;
